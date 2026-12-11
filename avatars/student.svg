@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d89b72" />
+      <stop offset="100%" stop-color="#bf7e54" />
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)" />
+  <circle cx="100" cy="85" r="72" fill="#38bdf8" opacity="0.1" />
+  <path d="M36 200c4-42 30-60 64-60s60 18 64 60z" fill="url(#jacket)" />
+  <path d="M78 142l22 28 22-28z" fill="#f8fafc" />
+  <path d="M88 122h24v26c0 8-24 8-24 0z" fill="#b4744b" />
+  <ellipse cx="59" cy="96" rx="7" ry="11" fill="#bf7e54" />
+  <ellipse cx="141" cy="96" rx="7" ry="11" fill="#bf7e54" />
+  <path d="M62 84c0-28 17-44 38-44s38 16 38 44v12c0 24-17 40-38 40s-38-16-38-40z" fill="url(#skin)" />
+  <path d="M58 84c-2-30 16-50 42-50 28 0 44 19 42 50-3-16-12-26-26-28-14-2-32 4-58 28z" fill="#1b1b24" />
+  <path d="M74 84c5-4 12-4 17 0" fill="none" stroke="#1b1b24" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M109 84c5-4 12-4 17 0" fill="none" stroke="#1b1b24" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="83" cy="94" r="4" fill="#1f1f27" />
+  <circle cx="117" cy="94" r="4" fill="#1f1f27" />
+  <circle cx="84.3" cy="92.8" r="1.2" fill="#ffffff" />
+  <circle cx="118.3" cy="92.8" r="1.2" fill="#ffffff" />
+  <path d="M100 96v13c0 2-3 3-5 2" fill="none" stroke="#9d613c" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M87 117c8 7 18 7 26 0" fill="none" stroke="#8c4538" stroke-width="3.2" stroke-linecap="round" />
+</svg>

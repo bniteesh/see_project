@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crestwood College — Student &amp; Faculty Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <!-- Authentication View -->
+      <div id="auth-view" class="auth-view">
+        <header class="portal-header">
+          <div class="college-crest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+              <path d="M8 10.5l4-2 4 2-4 2-4-2z" />
+              <path d="M10 11.7v2.3c1.2.9 2.8.9 4 0v-2.3" />
+            </svg>
+          </div>
+          <span class="college-kicker">Est. 1968 · Undergraduate &amp; Postgraduate Studies</span>
+          <h1>Crestwood College Portal</h1>
+          <p class="portal-subtitle">Select your college role below to sign in</p>
+        </header>
+
+        <div class="login-grid">
+          <!-- Student Login Interface -->
+          <section
+            class="login-card login-card--student"
+            aria-labelledby="student-heading"
+          >
+            <header class="card-header">
+              <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <span class="role-badge">College Student</span>
+              <h2 id="student-heading">Student Login</h2>
+              <p class="subtitle">Access college faculty, feedback, and complaints</p>
+            </header>
+
+            <div
+              id="student-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <form id="student-form" class="login-form" data-role="student" novalidate>
+              <div class="field">
+                <label for="student-roll">College Roll No.</label>
+                <input
+                  id="student-roll"
+                  name="rollNumber"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="CLG-2026-104"
+                  required
+                  aria-describedby="student-roll-error"
+                />
+                <p id="student-roll-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="student-email">College student email</label>
+                <input
+                  id="student-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="student@college.edu"
+                  required
+                  aria-describedby="student-email-error"
+                />
+                <p id="student-email-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="student-password">Password</label>
+                <div class="password-wrapper">
+                  <input
+                    id="student-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    minlength="8"
+                    required
+                    aria-describedby="student-password-error"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    aria-label="Show student password"
+                    aria-pressed="false"
+                    aria-controls="student-password"
+                  >
+                    <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="student-password-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span class="btn-label">Sign in as Student</span>
+              </button>
+
+              <button type="button" id="student-demo-btn" class="demo-btn">
+                Quick Demo: Enter Student Portal
+              </button>
+            </form>
+          </section>
+
+          <!-- Teacher Login Interface -->
+          <section
+            class="login-card login-card--teacher"
+            aria-labelledby="teacher-heading"
+          >
+            <header class="card-header">
+              <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <span class="role-badge">College Faculty</span>
+              <h2 id="teacher-heading">Teacher / Faculty Login</h2>
+              <p class="subtitle">Manage college classes, attendance, and grading</p>
+            </header>
+
+            <div
+              id="teacher-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <form id="teacher-form" class="login-form" data-role="teacher" novalidate>
+              <div class="field">
+                <label for="teacher-profile-select">Faculty account (optional quick fill)</label>
+                <select id="teacher-profile-select" name="teacherProfile">
+                  <option value="">Choose faculty member...</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="teacher-id">Faculty ID</label>
+                <input
+                  id="teacher-id"
+                  name="facultyId"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="FAC-1024"
+                  required
+                  aria-describedby="teacher-id-error"
+                />
+                <p id="teacher-id-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="teacher-email">College faculty email</label>
+                <input
+                  id="teacher-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="faculty@college.edu"
+                  required
+                  aria-describedby="teacher-email-error"
+                />
+                <p id="teacher-email-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="teacher-password">Password</label>
+                <div class="password-wrapper">
+                  <input
+                    id="teacher-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    minlength="8"
+                    required
+                    aria-describedby="teacher-password-error"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    aria-label="Show teacher password"
+                    aria-pressed="false"
+                    aria-controls="teacher-password"
+                  >
+                    <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="teacher-password-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span class="btn-label">Sign in as Teacher</span>
+              </button>
+
+              <button type="button" id="teacher-demo-btn" class="demo-btn demo-btn--teacher">
+                Quick Demo: Enter Teacher Portal
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <!-- Student Portal View -->
+      <section
+        id="student-portal-view"
+        class="student-portal"
+        aria-labelledby="student-portal-heading"
+        hidden
+      >
+        <header class="portal-topbar">
+          <div class="student-profile">
+            <img
+              id="student-avatar"
+              class="student-avatar"
+              src="avatars/student.svg"
+              alt="Logged-in student portrait"
+            />
+            <div class="student-profile-info">
+              <span class="role-badge role-badge--student">Crestwood College · Student Portal</span>
+              <h1 id="student-portal-heading">
+                <span id="student-display-name">Student</span>
+              </h1>
+              <p class="portal-subtitle">
+                <strong id="student-session-email"></strong>
+              </p>
+              <div class="student-class-chips" aria-label="Student class details">
+                <span class="class-chip" id="student-class-chip">
+                  Class: B.Tech CSE · 3rd Year · Section A (Sem V)
+                </span>
+                <span class="class-chip">Advisor: Ms. Priya Deshmukh</span>
+                <span class="class-chip">Attendance: 92.4% · CGPA: 8.9</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="sign-out-btn" class="sign-out-btn">
+            Sign out
+          </button>
+        </header>
+
+        <!-- Student Academic & Activity History -->
+        <section class="student-history-panel" aria-labelledby="student-history-heading">
+          <div class="history-header">
+            <div>
+              <h2 id="student-history-heading">Student History</h2>
+              <p class="subtitle">Academic progression &amp; recent portal activity</p>
+            </div>
+            <div class="semester-strip" aria-label="Past semester SGPA">
+              <span class="sem-pill">Sem I: 8.6</span>
+              <span class="sem-pill">Sem II: 8.8</span>
+              <span class="sem-pill">Sem III: 9.0</span>
+              <span class="sem-pill">Sem IV: 9.1</span>
+            </div>
+          </div>
+          <ul id="student-history-list" class="history-timeline"></ul>
+        </section>
+
+        <nav class="portal-tabs" role="tablist" aria-label="Student Portal Sections">
+          <button
+            type="button"
+            id="tab-teachers"
+            class="portal-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-teachers"
+            data-tab="teachers"
+          >
+            Teachers &amp; Feedback
+          </button>
+          <button
+            type="button"
+            id="tab-complaints"
+            class="portal-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-complaints"
+            data-tab="complaints"
+          >
+            Complaints <span id="complaints-badge" class="tab-badge">0</span>
+            <span id="complaints-reply-badge" class="tab-badge tab-badge--reply" hidden></span>
+          </button>
+        </nav>
+
+        <!-- Tab Panel 1: Teachers Directory & Feedback -->
+        <div
+          id="panel-teachers"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-teachers"
+        >
+          <div class="directory-controls">
+            <div class="search-field">
+              <label for="teacher-search" class="sr-only">
+                Search teachers, subjects, or qualifications
+              </label>
+              <input
+                id="teacher-search"
+                type="search"
+                placeholder="Search by teacher name, subject, or qualification..."
+              />
+            </div>
+            <div class="filter-field">
+              <label for="subject-filter" class="sr-only">Filter by subject</label>
+              <select id="subject-filter">
+                <option value="all">All subjects</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="teachers-count" class="teachers-count" aria-live="polite"></p>
+
+          <div id="teachers-list" class="teachers-grid"></div>
+          <p id="teachers-empty" class="teachers-empty" hidden>
+            No teachers match your search or subject filter.
+          </p>
+
+          <!-- Teacher Feedback Form Section -->
+          <section
+            id="feedback-section"
+            class="feedback-section"
+            aria-labelledby="feedback-heading"
+          >
+            <div class="feedback-header">
+              <div>
+                <h2 id="feedback-heading">Teacher Feedback Form</h2>
+                <p class="subtitle">
+                  Share constructive feedback for any of your teachers
+                </p>
+              </div>
+              <span id="feedback-progress" class="feedback-progress"></span>
+            </div>
+
+            <div
+              id="feedback-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <form id="feedback-form" novalidate>
+              <div class="feedback-row">
+                <div class="field">
+                  <label for="feedback-teacher">Select teacher</label>
+                  <select
+                    id="feedback-teacher"
+                    name="teacher"
+                    required
+                    aria-describedby="feedback-teacher-error"
+                  >
+                    <option value="">Choose a teacher...</option>
+                  </select>
+                  <p id="feedback-teacher-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="rating-label">Rating</span>
+                  <div
+                    id="feedback-rating-group"
+                    class="rating-group"
+                    role="radiogroup"
+                    aria-labelledby="rating-label"
+                    aria-describedby="feedback-rating-error"
+                  >
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="1" />
+                      <span>1 ★</span>
+                    </label>
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="2" />
+                      <span>2 ★</span>
+                    </label>
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="3" />
+                      <span>3 ★</span>
+                    </label>
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="4" />
+                      <span>4 ★</span>
+                    </label>
+                    <label class="rating-option">
+                      <input type="radio" name="rating" value="5" />
+                      <span>5 ★</span>
+                    </label>
+                  </div>
+                  <p id="feedback-rating-error" class="field-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="feedback-comments">Your feedback</label>
+                <textarea
+                  id="feedback-comments"
+                  name="comments"
+                  rows="3"
+                  placeholder="Share what works well or what could be improved in class..."
+                  required
+                  aria-describedby="feedback-comments-error"
+                ></textarea>
+                <p id="feedback-comments-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="feedback-actions">
+                <button type="submit" id="feedback-submit-btn" class="submit-btn submit-btn--feedback">
+                  Submit Feedback
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Tab Panel 2: Student Complaints -->
+        <div
+          id="panel-complaints"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-complaints"
+          hidden
+        >
+          <div class="complaints-layout">
+            <section class="complaint-form-card" aria-labelledby="complaint-heading">
+              <div class="feedback-header">
+                <div>
+                  <h2 id="complaint-heading">Submit a Complaint</h2>
+                  <p class="subtitle">
+                    Report academic, faculty, grading, or campus issues confidentially
+                  </p>
+                </div>
+              </div>
+
+              <div
+                id="complaint-status"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <form id="complaint-form" novalidate>
+                <div class="feedback-row">
+                  <div class="field">
+                    <label for="complaint-category">Category</label>
+                    <select
+                      id="complaint-category"
+                      name="category"
+                      required
+                      aria-describedby="complaint-category-error"
+                    >
+                      <option value="">Select category...</option>
+                      <option value="Academics & Classes">Academics &amp; Classes</option>
+                      <option value="Faculty Conduct">Faculty Conduct</option>
+                      <option value="Examinations & Grading">Examinations &amp; Grading</option>
+                      <option value="Facilities & Infrastructure">Facilities &amp; Infrastructure</option>
+                      <option value="Campus Safety & Support">Campus Safety &amp; Support</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <p id="complaint-category-error" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="complaint-teacher">Send to teacher (optional)</label>
+                    <select id="complaint-teacher" name="teacher">
+                      <option value="">General campus complaint (no specific teacher)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="complaint-subject">Complaint subject</label>
+                  <input
+                    id="complaint-subject"
+                    name="subject"
+                    type="text"
+                    placeholder="Brief summary of the issue"
+                    required
+                    aria-describedby="complaint-subject-error"
+                  />
+                  <p id="complaint-subject-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="complaint-details">Details</label>
+                  <textarea
+                    id="complaint-details"
+                    name="details"
+                    rows="4"
+                    placeholder="Describe what happened, when it occurred, and any relevant context..."
+                    required
+                    aria-describedby="complaint-details-error"
+                  ></textarea>
+                  <p id="complaint-details-error" class="field-error" role="alert" hidden></p>
+                </div>
+
+                <p class="privacy-notice">
+                  <strong>Anonymous Delivery:</strong> Complaints sent to a teacher are delivered directly to that teacher&apos;s portal without showing your name, roll number, or email.
+                </p>
+
+                <div class="feedback-actions">
+                  <button type="submit" class="submit-btn submit-btn--complaint">
+                    Submit Complaint
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section class="complaints-history" aria-labelledby="complaints-history-heading">
+              <div class="feedback-header">
+                <div>
+                  <h2 id="complaints-history-heading">Your Submitted Complaints &amp; Teacher Replies</h2>
+                  <p class="subtitle">Only you can see your complaints and the replies teachers send back to you</p>
+                </div>
+              </div>
+
+              <div id="complaints-list" class="complaints-list"></div>
+              <p id="complaints-empty" class="teachers-empty">
+                No complaints submitted yet.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teacher Portal View -->
+      <section
+        id="teacher-portal-view"
+        class="student-portal teacher-portal"
+        aria-labelledby="teacher-portal-heading"
+        hidden
+      >
+        <header class="portal-topbar">
+          <div class="student-profile">
+            <img
+              id="teacher-portal-avatar"
+              class="student-avatar teacher-portal-avatar"
+              src="avatars/ananya-sharma.jpg"
+              alt="Logged-in teacher portrait"
+            />
+            <div class="student-profile-info">
+              <span class="role-badge role-badge--teacher">Crestwood College · Faculty Portal</span>
+              <h1 id="teacher-portal-heading">
+                <span id="teacher-portal-name">Teacher</span>
+              </h1>
+              <p class="portal-subtitle">
+                <strong id="teacher-portal-meta"></strong>
+              </p>
+              <div id="teacher-portal-quals" class="student-class-chips"></div>
+            </div>
+          </div>
+
+          <div class="teacher-topbar-actions">
+            <div class="teacher-switcher">
+              <label for="teacher-portal-switcher" class="sr-only">
+                Switch faculty inbox
+              </label>
+              <select id="teacher-portal-switcher"></select>
+            </div>
+            <button type="button" id="teacher-sign-out-btn" class="sign-out-btn">
+              Sign out
+            </button>
+          </div>
+        </header>
+
+        <section aria-labelledby="teacher-inbox-heading">
+          <div class="feedback-header">
+            <div>
+              <h2 id="teacher-inbox-heading">Student Complaints Inbox</h2>
+              <p class="subtitle">
+                Complaints addressed to you — student names and IDs are hidden for privacy
+              </p>
+            </div>
+            <span id="teacher-inbox-count" class="feedback-progress feedback-progress--teacher"></span>
+          </div>
+
+          <div id="teacher-complaints-list" class="complaints-list"></div>
+          <p id="teacher-complaints-empty" class="teachers-empty" hidden>
+            No student complaints have been sent to you yet.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
